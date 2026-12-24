@@ -23,10 +23,8 @@
 <body>
   <main>
     <h1>日常の場面での判断に関する<br>アンケート</h1>
-    <p>ご協力ありがとうございます。下のボタンを押すと、Googleフォームが開きます。</p>
-    <p>参加についての説明を確認したうえで、回答へお進みください。</p>
-    <button id="start" type="button">アンケートを開く</button>
-    <p id="status" role="status" aria-live="polite"></p>
+    <p id="status" role="status" aria-live="polite">Googleフォームへ移動しています。</p>
+    <button id="start" type="button" hidden>もう一度開く</button>
     <p id="fallback" hidden><a id="form-link" rel="noreferrer">フォームを直接開く</a></p>
     <p class="note">同じフォームへご案内するため、このブラウザに割り当て情報を保存します。このページでは氏名や回答内容を収集しません。</p>
     <noscript><p>フォームを開くには、ブラウザのJavaScriptを有効にしてからページを再読み込みしてください。</p></noscript>
@@ -56,7 +54,7 @@
 
   const start = document.getElementById('start');
   const status = document.getElementById('status');
-  start.addEventListener('click', () => {
+  function openForm() {
     start.disabled = true;
     try {
       const form = chooseForm();
@@ -64,13 +62,16 @@
       link.href = form.url;
       document.getElementById('fallback').hidden = false;
       status.textContent = 'Googleフォームへ移動します。移動しない場合は下のリンクを押してください。';
-      window.location.assign(form.url);
+      window.location.replace(form.url);
     } catch (_) {
       status.textContent = 'フォームを開けませんでした。ブラウザを更新するか、別のブラウザでお試しください。';
+      start.hidden = false;
     } finally {
       start.disabled = false;
     }
-  });
+  }
+  start.addEventListener('click', openForm);
+  openForm();
   </script>
 </body>
 </html>
